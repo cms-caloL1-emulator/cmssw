@@ -191,7 +191,7 @@ void Phase2L1CaloL1HFEmulator::produce(edm::Event& iEvent, const edm::EventSetup
 
     for (int chunk = 0; chunk < 3; ++chunk) {
       const int linkIdx = 3 * sector + chunk;
-      const int phiBase = 12 * sector + 4 * chunk;
+      const int phiBase = 12 * sector + 4 * chunk + 2;
       link_in_pos[linkIdx].range(109, 100) = tp_pos[10][phiBase];  // row 10, A side
       link_in_pos[linkIdx].range(219, 210) = tp_pos[11][phiBase];  // row 11, B side
       link_in_neg[linkIdx].range(109, 100) = tp_neg[10][phiBase];  // row 10, A side
