@@ -193,9 +193,9 @@ void Phase2L1CaloL1HFEmulator::produce(edm::Event& iEvent, const edm::EventSetup
       const int linkIdx = 3 * sector + chunk;
       const int phiBase = 12 * sector + 4 * chunk + 2;
       link_in_pos[linkIdx].range(109, 100) = tp_pos[10][phiBase];  // row 10, A side
-      link_in_pos[linkIdx].range(219, 210) = tp_pos[11][phiBase];  // row 11, B side
+      link_in_pos[linkIdx].range(219, 210) = tp_pos[11][(phiBase + 2) % 72];  // row 11, B side
       link_in_neg[linkIdx].range(109, 100) = tp_neg[10][phiBase];  // row 10, A side
-      link_in_neg[linkIdx].range(219, 210) = tp_neg[11][phiBase];  // row 11, B side
+      link_in_neg[linkIdx].range(219, 210) = tp_neg[11][(phiBase + 2) % 72];  // row 11, B side
     }
   }
 
@@ -210,13 +210,13 @@ void Phase2L1CaloL1HFEmulator::produce(edm::Event& iEvent, const edm::EventSetup
   algo_topIP1(link_in_pos, link_out_ip1_pos);
   algo_topIP1(link_in_neg, link_out_ip1_neg);
 
-  ap_uint<576> link_in_ip2_pos[N_HF_REGIONS];
-  ap_uint<576> link_out_ip2_pos[N_HF_REGIONS];
-  ap_uint<576> link_in_ip2_neg[N_HF_REGIONS];
-  ap_uint<576> link_out_ip2_neg[N_HF_REGIONS];
+  ap_uint<576> link_in_ip2_pos[p2hf_IP2::N_HF_REGIONS];
+  ap_uint<576> link_out_ip2_pos[p2hf_IP2::N_HF_REGIONS];
+  ap_uint<576> link_in_ip2_neg[p2hf_IP2::N_HF_REGIONS];
+  ap_uint<576> link_out_ip2_neg[p2hf_IP2::N_HF_REGIONS];
 
   // Copy the output of IP1 to the input of IP2
-  for (int i = 0; i < N_HF_REGIONS; i++) {
+  for (int i = 0; i < p2hf_IP2::N_HF_REGIONS; i++) {
     link_in_ip2_pos[i] = link_out_ip1_pos[i];
     link_in_ip2_neg[i] = link_out_ip1_neg[i];
   }
@@ -236,7 +236,7 @@ void Phase2L1CaloL1HFEmulator::produce(edm::Event& iEvent, const edm::EventSetup
   }
 
   // Put IP2 into output collections
-  for (int i = 0; i < N_HF_REGIONS; ++i) {
+  for (int i = 0; i < p2hf_IP2::N_HF_REGIONS; ++i) {
     auto col_pos = std::make_unique<l1tp2::hfOutputLinkCollection>();
     auto col_neg = std::make_unique<l1tp2::hfOutputLinkCollection>();
     col_pos->push_back(l1tp2::hfOutputLink(link_out_ip2_pos[i]));
